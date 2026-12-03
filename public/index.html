@@ -1,0 +1,46 @@
+<!DOCTYPE html>                                                  <!-- indique au navigateur que c'est du HTML5 -->
+<html lang="fr">                                                 <!-- page en français -->
+<head>                                                           <!-- informations sur la page (non affichées) -->
+  <meta charset="UTF-8">                                         <!-- encodage : accents corrects -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- s'adapte aux téléphones -->
+  <title>UAC Score en direct</title>                             <!-- titre de l'onglet -->
+  <link rel="stylesheet" href="/css/style.css">                  <!-- feuille de style commune -->
+</head>                                                          <!-- fin de l'en-tête -->
+<body>                                                           <!-- contenu visible -->
+  <header class="entete">                                        <!-- bandeau du haut -->
+    <div class="logo">UAC <span>Score en direct</span></div>     <!-- nom de l'application -->
+    <div class="spectateurs" id="spectateurs">0 connecté</div>   <!-- nombre de spectateurs (mis à jour en temps réel) -->
+  </header>                                                      <!-- fin du bandeau -->
+
+  <nav class="onglets">                                          <!-- barre d'onglets façon Google -->
+    <button class="onglet actif" data-vue="matchs">Matchs</button>       <!-- onglet liste des matchs -->
+    <button class="onglet" data-vue="classement">Classement</button>    <!-- onglet classement -->
+  </nav>                                                         <!-- fin des onglets -->
+
+  <main class="contenu">                                         <!-- zone principale -->
+    <section id="vue-matchs" class="vue">                        <!-- vue "Matchs" -->
+      <div class="colonnes">                                     <!-- deux colonnes : liste à gauche, détail à droite -->
+        <div id="liste-matchs" class="liste"></div>              <!-- les cartes de matchs (remplies par public.js) -->
+        <div id="detail" class="detail vide">Choisis un match pour voir le détail.</div> <!-- carte détaillée du match choisi -->
+      </div>                                                     <!-- fin des colonnes -->
+    </section>                                                   <!-- fin de la vue Matchs -->
+
+    <section id="vue-classement" class="vue cachee">             <!-- vue "Classement" (cachée au départ) -->
+      <div class="carte">                                        <!-- cadre blanc -->
+        <h2>Classement du championnat inter-facultés</h2>        <!-- titre -->
+        <table class="classement">                               <!-- tableau du classement -->
+          <thead>                                                <!-- ligne d'en-tête -->
+            <tr><th>#</th><th>Équipe</th><th>J</th><th>G</th><th>N</th><th>P</th><th>BP</th><th>BC</th><th>Diff</th><th>Pts</th></tr> <!-- colonnes -->
+          </thead>                                               <!-- fin de l'en-tête -->
+          <tbody id="corps-classement"></tbody>                  <!-- lignes remplies par public.js -->
+        </table>                                                 <!-- fin du tableau -->
+        <p class="legende">J joués · G gagnés · N nuls · P perdus · BP buts pour · BC buts contre · Victoire 3 pts, nul 1 pt</p> <!-- légende -->
+      </div>                                                     <!-- fin du cadre -->
+    </section>                                                   <!-- fin de la vue Classement -->
+  </main>                                                        <!-- fin de la zone principale -->
+
+  <script src="/socket.io/socket.io.js"></script>                <!-- client Socket.IO, fourni automatiquement par le serveur -->
+  <script src="/js/commun.js"></script>                          <!-- fonctions partagées -->
+  <script src="/js/public.js"></script>                          <!-- logique de cette page -->
+</body>                                                          <!-- fin du contenu -->
+</html>                                                          <!-- fin du document -->

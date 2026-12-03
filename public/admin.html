@@ -1,0 +1,63 @@
+<!DOCTYPE html>                                                  <!-- document HTML5 -->
+<html lang="fr">                                                 <!-- page en français -->
+<head>                                                           <!-- en-tête -->
+  <meta charset="UTF-8">                                         <!-- accents corrects -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- adapté au téléphone de l'arbitre -->
+  <title>UAC Score – Table de marque</title>                     <!-- titre de l'onglet -->
+  <link rel="stylesheet" href="/css/style.css">                  <!-- styles communs -->
+</head>                                                          <!-- fin de l'en-tête -->
+<body>                                                           <!-- contenu visible -->
+  <header class="entete">                                        <!-- bandeau -->
+    <div class="logo">UAC <span>Table de marque</span></div>     <!-- nom de la page -->
+    <a class="lien-public" href="/" target="_blank">Voir la page publique</a> <!-- ouvre la page des spectateurs dans un nouvel onglet -->
+  </header>                                                      <!-- fin du bandeau -->
+
+  <main class="contenu">                                         <!-- zone principale -->
+    <section id="connexion" class="carte etroite">               <!-- écran de connexion -->
+      <h2>Accès réservé</h2>                                     <!-- titre -->
+      <p>Entre le code de la table de marque.</p>                <!-- explication -->
+      <form id="form-code">                                      <!-- formulaire du code -->
+        <input id="code" type="password" placeholder="Code administrateur" required> <!-- champ masqué -->
+        <button type="submit" class="bouton principal">Entrer</button>  <!-- bouton de validation -->
+      </form>                                                    <!-- fin du formulaire -->
+      <p id="erreur-code" class="erreur"></p>                    <!-- message d'erreur éventuel -->
+    </section>                                                   <!-- fin de la connexion -->
+
+    <section id="tableau-bord" class="cachee">                   <!-- tableau de bord (visible après connexion) -->
+      <div class="colonnes">                                     <!-- deux colonnes -->
+        <div>                                                    <!-- colonne de gauche -->
+          <div class="carte">                                    <!-- cadre "programmer un match" -->
+            <h2>Programmer un match</h2>                         <!-- titre -->
+            <form id="form-match" class="formulaire">            <!-- formulaire -->
+              <label>Équipe à domicile <select id="dom" required></select></label>   <!-- liste déroulante remplie par admin.js -->
+              <label>Équipe à l'extérieur <select id="ext" required></select></label> <!-- idem -->
+              <label>Lieu <input id="lieu" value="Terrain de l'UAC"></label>         <!-- lieu par défaut -->
+              <label>Date et heure <input id="date" type="datetime-local" required></label> <!-- sélecteur de date -->
+              <button type="submit" class="bouton principal">Programmer</button>     <!-- validation -->
+            </form>                                              <!-- fin du formulaire -->
+          </div>                                                 <!-- fin du cadre -->
+          <div class="carte">                                    <!-- cadre "ajouter une équipe" -->
+            <h2>Ajouter une équipe</h2>                          <!-- titre -->
+            <form id="form-equipe" class="formulaire">           <!-- formulaire -->
+              <label>Nom <input id="nom-equipe" placeholder="ex : Faculté de Médecine" required></label> <!-- nom complet -->
+              <label>Sigle <input id="sigle" maxlength="4" placeholder="ex : MED" required></label>       <!-- 4 lettres max -->
+              <label>Couleur <input id="couleur" type="color" value="#1d4e89"></label>                   <!-- choix de couleur -->
+              <button type="submit" class="bouton">Ajouter</button>                                       <!-- validation -->
+            </form>                                              <!-- fin du formulaire -->
+          </div>                                                 <!-- fin du cadre -->
+          <div class="carte">                                    <!-- cadre liste des matchs -->
+            <h2>Matchs</h2>                                      <!-- titre -->
+            <div id="liste-admin" class="liste"></div>           <!-- liste remplie par admin.js -->
+          </div>                                                 <!-- fin du cadre -->
+        </div>                                                   <!-- fin de la colonne de gauche -->
+        <div id="pilotage" class="detail vide">Choisis un match à gauche pour le piloter.</div> <!-- colonne de droite : pilotage du match -->
+      </div>                                                     <!-- fin des colonnes -->
+      <p id="message" class="message"></p>                       <!-- messages de succès/erreur -->
+    </section>                                                   <!-- fin du tableau de bord -->
+  </main>                                                        <!-- fin de la zone principale -->
+
+  <script src="/socket.io/socket.io.js"></script>                <!-- client Socket.IO -->
+  <script src="/js/commun.js"></script>                          <!-- fonctions partagées -->
+  <script src="/js/admin.js"></script>                           <!-- logique de la table de marque -->
+</body>                                                          <!-- fin du contenu -->
+</html>                                                          <!-- fin du document -->
